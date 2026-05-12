@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BrightSmile Dental | Healthy, Confident Smiles Start Here</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blue: #1a56db;
+    --blue-dark: #1240a8;
+    --blue-deeper: #0d2d7a;
+    --blue-light: #e8f0fd;
+    --blue-mid: #3b82f6;
+    --accent: #06b6d4;
+    --white: #ffffff;
+    --gray-50: #f8fafc;
+    --gray-100: #f1f5f9;
+    --gray-300: #cbd5e1;
+    --gray-500: #64748b;
+    --gray-700: #334155;
+    --gray-900: #0f172a;
+    --success: #10b981;
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.06);
+    --shadow: 0 4px 16px rgba(26,86,219,0.12);
+    --shadow-lg: 0 12px 40px rgba(26,86,219,0.18);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    color: var(--gray-900);
+    background: var(--white);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: var(--white);
+    border-bottom: 1px solid var(--gray-100);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 60px;
+    height: 72px;
+    box-shadow: var(--shadow-sm);
+  }
+  .nav-brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+  .nav-brand-icon {
+    width: 42px; height: 42px; background: var(--blue);
+    border-radius: 10px; display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+  }
+  .nav-brand-text { line-height: 1.2; }
+  .nav-brand-name { font-size: 17px; font-weight: 800; color: var(--blue); letter-spacing: -0.02em; }
+  .nav-brand-sub { font-size: 10px; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gray-500); }
+  .nav-links { display: flex; gap: 36px; list-style: none; }
+  .nav-links a { font-size: 14px; font-weight: 500; color: var(--gray-700); text-decoration: none; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--blue); }
+  .nav-phone { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 700; color: var(--blue); text-decoration: none; }
+  .nav-phone-icon { font-size: 16px; }
+
+  /* ── HERO ── */
+  .hero {
+    background: linear-gradient(135deg, #f0f6ff 0%, #e8f0fd 50%, #dbeafe 100%);
+    position: relative; overflow: hidden;
+    padding: 80px 60px 60px;
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 60px; align-items: center;
+    min-height: 560px;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: -80px; right: -80px;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(26,86,219,0.08) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(26,86,219,0.1); border: 1px solid rgba(26,86,219,0.2);
+    color: var(--blue); padding: 6px 14px; border-radius: 100px;
+    font-size: 12px; font-weight: 600; letter-spacing: 0.05em;
+    margin-bottom: 24px;
+  }
+  .hero-badge-dot { width: 8px; height: 8px; background: var(--blue); border-radius: 50%; animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100% { opacity:1; transform:scale(1); } 50% { opacity:0.5; transform:scale(1.3); } }
+  .hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(38px, 4.5vw, 58px);
+    line-height: 1.1; color: var(--gray-900);
+    margin-bottom: 20px; letter-spacing: -0.02em;
+  }
+  .hero h1 .highlight { color: var(--blue); font-style: italic; }
+  .hero-desc { font-size: 16px; font-weight: 400; color: var(--gray-500); line-height: 1.75; max-width: 440px; margin-bottom: 36px; }
+  .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 9px;
+    background: var(--blue); color: var(--white);
+    padding: 15px 28px; border-radius: 8px;
+    font-size: 15px; font-weight: 700; text-decoration: none;
+    transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 4px 16px rgba(26,86,219,0.35);
+  }
+  .btn-primary:hover { background: var(--blue-dark); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(26,86,219,0.45); }
+  .btn-outline {
+    display: inline-flex; align-items: center; gap: 9px;
+    background: var(--white); color: var(--blue);
+    border: 2px solid var(--blue);
+    padding: 13px 26px; border-radius: 8px;
+    font-size: 15px; font-weight: 700; text-decoration: none;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .btn-outline:hover { background: var(--blue-light); transform: translateY(-2px); }
+  .hero-img-wrap {
+    position: relative; border-radius: 20px; overflow: hidden;
+    box-shadow: var(--shadow-lg);
+    animation: heroFade 0.8s ease forwards;
+  }
+  @keyframes heroFade { from { opacity:0; transform:translateX(30px); } to { opacity:1; transform:translateX(0); } }
+  .hero-img-wrap img { width: 100%; height: 400px; object-fit: cover; display: block; }
+  .hero-img-badge {
+    position: absolute; bottom: 24px; left: 24px;
+    background: rgba(255,255,255,0.95); backdrop-filter: blur(8px);
+    border-radius: 12px; padding: 14px 18px;
+    display: flex; align-items: center; gap: 12px;
+    box-shadow: var(--shadow);
+  }
+  .badge-icon { width: 40px; height: 40px; background: var(--blue); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 18px; }
+  .badge-num { font-size: 20px; font-weight: 800; color: var(--gray-900); line-height: 1; }
+  .badge-lbl { font-size: 11px; color: var(--gray-500); font-weight: 500; margin-top: 2px; }
+
+  /* ── TRUST BAR ── */
+  .trust-bar {
+    background: var(--white); border-bottom: 1px solid var(--gray-100);
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    divide-x: 1px solid var(--gray-100);
+  }
+  .trust-item {
+    padding: 28px 24px; display: flex; align-items: center; gap: 14px;
+    border-right: 1px solid var(--gray-100);
+    opacity: 0; animation: fadeInUp 0.5s ease forwards;
+  }
+  .trust-item:nth-child(1) { animation-delay: 0.1s; }
+  .trust-item:nth-child(2) { animation-delay: 0.2s; }
+  .trust-item:nth-child(3) { animation-delay: 0.3s; }
+  .trust-item:nth-child(4) { animation-delay: 0.4s; border-right: none; }
+  @keyframes fadeInUp { from { opacity:0; transform:translateY(16px); } to { opacity:1; transform:translateY(0); } }
+  .trust-icon { font-size: 28px; flex-shrink: 0; }
+  .trust-title { font-size: 13px; font-weight: 700; color: var(--gray-900); margin-bottom: 2px; }
+  .trust-desc { font-size: 12px; color: var(--gray-500); font-weight: 400; line-height: 1.4; }
+
+  /* ── SECTIONS ── */
+  section { padding: 80px 60px; }
+  .section-header { text-align: center; margin-bottom: 56px; }
+  .section-tag {
+    display: inline-block; font-size: 12px; font-weight: 700;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--blue); background: var(--blue-light);
+    padding: 6px 16px; border-radius: 100px; margin-bottom: 14px;
+  }
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(30px, 3.5vw, 44px); line-height: 1.15;
+    color: var(--gray-900); letter-spacing: -0.02em;
+  }
+
+  /* ── SERVICES ── */
+  #services { background: var(--gray-50); }
+  .services-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+  .service-card {
+    background: var(--white); border-radius: 16px;
+    overflow: hidden; cursor: pointer;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .service-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+  .service-img { position: relative; height: 180px; overflow: hidden; }
+  .service-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s; }
+  .service-card:hover .service-img img { transform: scale(1.06); }
+  .service-icon-wrap {
+    position: absolute; bottom: -18px; left: 20px;
+    width: 44px; height: 44px; background: var(--blue);
+    border-radius: 12px; display: flex; align-items: center; justify-content: center;
+    font-size: 20px; box-shadow: 0 4px 12px rgba(26,86,219,0.35);
+    border: 3px solid var(--white);
+  }
+  .service-body { padding: 30px 20px 22px; }
+  .service-name { font-size: 16px; font-weight: 700; color: var(--gray-900); margin-bottom: 8px; }
+  .service-desc { font-size: 13px; color: var(--gray-500); line-height: 1.6; margin-bottom: 16px; }
+  .service-link {
+    font-size: 13px; font-weight: 700; color: var(--blue);
+    text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+    transition: gap 0.2s;
+  }
+  .service-link:hover { gap: 10px; }
+
+  /* ── WHY US ── */
+  #why { background: var(--white); }
+  .why-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; }
+  .why-card {
+    text-align: center; padding: 36px 20px;
+    border-radius: 16px; border: 1px solid var(--gray-100);
+    transition: border-color 0.3s, box-shadow 0.3s;
+  }
+  .why-card:hover { border-color: var(--blue-mid); box-shadow: var(--shadow); }
+  .why-icon {
+    width: 64px; height: 64px; background: var(--blue-light);
+    border-radius: 16px; display: flex; align-items: center; justify-content: center;
+    font-size: 28px; margin: 0 auto 18px;
+  }
+  .why-title { font-size: 15px; font-weight: 700; color: var(--gray-900); margin-bottom: 8px; }
+  .why-desc { font-size: 13px; color: var(--gray-500); line-height: 1.65; }
+
+  /* ── TESTIMONIALS ── */
+  #testimonials { background: var(--gray-50); }
+  .testimonials-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .t-card {
+    background: var(--white); border-radius: 16px; padding: 32px;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .t-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+  .t-stars { color: #f59e0b; font-size: 16px; letter-spacing: 2px; margin-bottom: 16px; }
+  .t-text { font-size: 14px; color: var(--gray-700); line-height: 1.75; margin-bottom: 24px; font-style: italic; }
+  .t-author { display: flex; align-items: center; gap: 12px; }
+  .t-avatar { width: 46px; height: 46px; border-radius: 50%; object-fit: cover; border: 2px solid var(--blue-light); }
+  .t-name { font-size: 14px; font-weight: 700; color: var(--gray-900); }
+  .t-label { font-size: 12px; color: var(--gray-500); margin-top: 2px; }
+
+  /* ── STEPS ── */
+  #steps { background: var(--blue-deeper); position: relative; overflow: hidden; }
+  #steps::before {
+    content: ''; position: absolute; top: -100px; left: -100px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(255,255,255,0.05) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  #steps .section-title { color: var(--white); }
+  .steps-grid { display: flex; gap: 0; align-items: center; justify-content: center; }
+  .step-item { text-align: center; flex: 1; max-width: 240px; }
+  .step-icon-wrap { position: relative; display: inline-block; margin-bottom: 20px; }
+  .step-num {
+    width: 72px; height: 72px; background: rgba(255,255,255,0.1);
+    border: 2px solid rgba(255,255,255,0.25); border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 28px; color: var(--white); font-weight: 800; margin: 0 auto 8px;
+  }
+  .step-num-label {
+    position: absolute; top: -8px; right: -8px;
+    width: 26px; height: 26px; background: var(--accent);
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 800; color: var(--white);
+  }
+  .step-icon { font-size: 30px; }
+  .step-title { font-size: 16px; font-weight: 700; color: var(--white); margin-bottom: 8px; }
+  .step-desc { font-size: 13px; color: rgba(255,255,255,0.6); line-height: 1.6; }
+  .step-arrow { font-size: 28px; color: rgba(255,255,255,0.3); padding: 0 16px; flex-shrink: 0; margin-bottom: 60px; }
+
+  /* ── CTA / BOOKING ── */
+  #booking { background: var(--blue-light); padding: 80px 60px; }
+  .booking-inner {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 60px; align-items: center;
+    background: var(--white); border-radius: 24px;
+    padding: 60px; box-shadow: var(--shadow-lg);
+    max-width: 1100px; margin: 0 auto;
+  }
+  .booking-left h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 36px; line-height: 1.15; color: var(--gray-900); margin-bottom: 14px;
+  }
+  .booking-left h2 em { color: var(--blue); font-style: italic; }
+  .booking-left p { font-size: 14px; color: var(--gray-500); line-height: 1.75; margin-bottom: 28px; }
+  .booking-contact { display: flex; flex-direction: column; gap: 14px; }
+  .b-contact-item { display: flex; align-items: center; gap: 12px; }
+  .b-contact-icon {
+    width: 38px; height: 38px; background: var(--blue-light);
+    border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 16px;
+  }
+  .b-contact-text { font-size: 14px; font-weight: 500; color: var(--gray-700); }
+  .booking-form { display: flex; flex-direction: column; gap: 14px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .form-group { display: flex; flex-direction: column; gap: 6px; }
+  .form-label { font-size: 12px; font-weight: 600; color: var(--gray-700); letter-spacing: 0.03em; }
+  .form-input, .form-select {
+    padding: 12px 16px; border: 1.5px solid var(--gray-300);
+    border-radius: 8px; font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 14px; color: var(--gray-900); outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    background: var(--white);
+  }
+  .form-input:focus, .form-select:focus {
+    border-color: var(--blue); box-shadow: 0 0 0 3px rgba(26,86,219,0.1);
+  }
+  .form-select { appearance: none; cursor: pointer; }
+  .form-submit {
+    padding: 15px; background: var(--blue); color: var(--white);
+    border: none; border-radius: 8px; font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 15px; font-weight: 700; cursor: pointer;
+    transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 4px 16px rgba(26,86,219,0.35);
+  }
+  .form-submit:hover { background: var(--blue-dark); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(26,86,219,0.45); }
+  .form-secure { text-align: center; font-size: 11px; color: var(--gray-500); margin-top: 6px; display: flex; align-items: center; justify-content: center; gap: 5px; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--gray-900); color: rgba(255,255,255,0.7);
+    padding: 48px 60px;
+    display: flex; justify-content: space-between; align-items: center;
+    gap: 20px;
+  }
+  .footer-brand { display: flex; align-items: center; gap: 10px; }
+  .footer-brand-icon { width: 36px; height: 36px; background: var(--blue); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 18px; }
+  .footer-brand-name { font-size: 16px; font-weight: 800; color: var(--white); }
+  .footer-copy { font-size: 13px; }
+  .footer-links { display: flex; gap: 24px; }
+  .footer-links a { color: rgba(255,255,255,0.5); text-decoration: none; font-size: 13px; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--white); }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    nav { padding: 0 20px; }
+    .nav-links { display: none; }
+    section { padding: 60px 20px; }
+    .hero { grid-template-columns: 1fr; padding: 60px 20px 40px; gap: 40px; }
+    .hero-img-wrap { order: -1; }
+    .trust-bar { grid-template-columns: 1fr 1fr; }
+    .trust-item:nth-child(2) { border-right: none; }
+    .services-grid, .why-grid, .testimonials-grid { grid-template-columns: 1fr 1fr; }
+    .steps-grid { flex-direction: column; }
+    .step-arrow { transform: rotate(90deg); margin: 0; }
+    .booking-inner { grid-template-columns: 1fr; padding: 40px 24px; }
+    footer { flex-direction: column; text-align: center; padding: 36px 20px; }
+  }
+  @media (max-width: 600px) {
+    .services-grid, .why-grid, .testimonials-grid { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    .hero-btns { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-brand">
+    <div class="nav-brand-icon">🦷</div>
+    <div class="nav-brand-text">
+      <div class="nav-brand-name">BrightSmile</div>
+      <div class="nav-brand-sub">Dental</div>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#services">Services ▾</a></li>
+    <li><a href="#why">About</a></li>
+    <li><a href="#testimonials">Reviews</a></li>
+    <li><a href="#booking">Contact</a></li>
+  </ul>
+  <a href="tel:6155550198" class="nav-phone">
+    <span class="nav-phone-icon">📞</span> (615) 555-0198
+  </a>
+</nav>
+
+<!-- HERO -->
+<div class="hero" id="home">
+  <div class="hero-content">
+    <div class="hero-badge">
+      <span class="hero-badge-dot"></span>
+      Now Accepting New Patients
+    </div>
+    <h1>Healthy, <span class="highlight">Confident</span> Smiles Start Here</h1>
+    <p class="hero-desc">Comprehensive family dental care, cosmetic dentistry, and gentle treatment you can trust. Your comfort is our top priority.</p>
+    <div class="hero-btns">
+      <a href="#booking" class="btn-primary">📅 Book Appointment</a>
+      <a href="tel:6155550198" class="btn-outline">📞 Call Now</a>
+    </div>
+  </div>
+  <div class="hero-img-wrap">
+    <img src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?w=800&q=80" alt="Dental care">
+    <div class="hero-img-badge">
+      <div class="badge-icon">⭐</div>
+      <div>
+        <div class="badge-num">4.9 / 5</div>
+        <div class="badge-lbl">800+ Patient Reviews</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <div class="trust-item">
+    <span class="trust-icon">🏅</span>
+    <div>
+      <div class="trust-title">Experienced Dentists</div>
+      <div class="trust-desc">Years of experience you can trust</div>
+    </div>
+  </div>
+  <div class="trust-item">
+    <span class="trust-icon">💙</span>
+    <div>
+      <div class="trust-title">Gentle Care</div>
+      <div class="trust-desc">Comfortable, pain-free experience</div>
+    </div>
+  </div>
+  <div class="trust-item">
+    <span class="trust-icon">🔬</span>
+    <div>
+      <div class="trust-title">Modern Equipment</div>
+      <div class="trust-desc">Advanced technology for better results</div>
+    </div>
+  </div>
+  <div class="trust-item">
+    <span class="trust-icon">📅</span>
+    <div>
+      <div class="trust-title">Easy Appointments</div>
+      <div class="trust-desc">Convenient scheduling that fits your life</div>
+    </div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-header">
+    <div class="section-tag">What We Offer</div>
+    <h2 class="section-title">Our Dental Services</h2>
+  </div>
+  <div class="services-grid">
+
+    <div class="service-card">
+      <div class="service-img">
+        <img src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?w=600&q=80" alt="Teeth Cleaning">
+        <div class="service-icon-wrap">🦷</div>
+      </div>
+      <div class="service-body">
+        <div class="service-name">Teeth Cleaning</div>
+        <div class="service-desc">Professional cleanings to keep your smile healthy and bright. Prevent cavities and gum disease.</div>
+        <a href="#booking" class="service-link">Learn More →</a>
+      </div>
+    </div>
+
+    <div class="service-card">
+      <div class="service-img">
+        <img src="https://images.unsplash.com/photo-1616391182219-e080b4d1b2f0?w=600&q=80" alt="Cosmetic Dentistry">
+        <div class="service-icon-wrap">✨</div>
+      </div>
+      <div class="service-body">
+        <div class="service-name">Cosmetic Dentistry</div>
+        <div class="service-desc">Whitening, veneers, and smile makeovers to boost your confidence and brighten your smile.</div>
+        <a href="#booking" class="service-link">Learn More →</a>
+      </div>
+    </div>
+
+    <div class="service-card">
+      <div class="service-img">
+        <img src="https://images.unsplash.com/photo-1609840114035-3c981b782dfe?w=600&q=80" alt="Dental Implants">
+        <div class="service-icon-wrap">🔧</div>
+      </div>
+      <div class="service-body">
+        <div class="service-name">Dental Implants</div>
+        <div class="service-desc">Replacement teeth that look, feel, and function like natural teeth. Long-lasting solution.</div>
+        <a href="#booking" class="service-link">Learn More →</a>
+      </div>
+    </div>
+
+    <div class="service-card">
+      <div class="service-img">
+        <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=600&q=80" alt="Orthodontics">
+        <div class="service-icon-wrap">😁</div>
+      </div>
+      <div class="service-body">
+        <div class="service-name">Orthodontics</div>
+        <div class="service-desc">Straighten your smile with braces or clear aligners. For teens and adults alike.</div>
+        <a href="#booking" class="service-link">Learn More →</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- WHY US -->
+<section id="why">
+  <div class="section-header">
+    <div class="section-tag">Why We're Different</div>
+    <h2 class="section-title">Why Choose BrightSmile Dental?</h2>
+  </div>
+  <div class="why-grid">
+    <div class="why-card">
+      <div class="why-icon">👥</div>
+      <div class="why-title">Patient First</div>
+      <div class="why-desc">We listen, we care, you smile. Your comfort and satisfaction is our #1 priority.</div>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">💰</div>
+      <div class="why-title">Affordable Care</div>
+      <div class="why-desc">Quality treatment that fits your budget. We accept most insurance plans.</div>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">🛡️</div>
+      <div class="why-title">Comfort & Safety</div>
+      <div class="why-desc">Your comfort and safety are our top priority. State-of-the-art sterilization protocols.</div>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">🗓️</div>
+      <div class="why-title">Flexible Scheduling</div>
+      <div class="why-desc">Evening and weekend appointments available to fit your busy lifestyle.</div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="section-header">
+    <div class="section-tag">Patient Stories</div>
+    <h2 class="section-title">What Our Patients Say</h2>
+  </div>
+  <div class="testimonials-grid">
+    <div class="t-card">
+      <div class="t-stars">★★★★★</div>
+      <p class="t-text">"The team is amazing! They made me feel completely comfortable and my smile has never looked better. I recommend BrightSmile to everyone!"</p>
+      <div class="t-author">
+        <img class="t-avatar" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&q=80" alt="Sarah M.">
+        <div>
+          <div class="t-name">Sarah M.</div>
+          <div class="t-label">Patient since 2021</div>
+        </div>
+      </div>
+    </div>
+    <div class="t-card">
+      <div class="t-stars">★★★★★</div>
+      <p class="t-text">"Gentle, professional, and honest care. Highly recommend BrightSmile Dental! Dr. Thompson explained everything clearly and put me at ease."</p>
+      <div class="t-author">
+        <img class="t-avatar" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&q=80" alt="James T.">
+        <div>
+          <div class="t-name">James T.</div>
+          <div class="t-label">Patient since 2020</div>
+        </div>
+      </div>
+    </div>
+    <div class="t-card">
+      <div class="t-stars">★★★★★</div>
+      <p class="t-text">"My kids love coming here! The staff is so friendly and patient with them. Finally found a dentist our whole family trusts and enjoys visiting."</p>
+      <div class="t-author">
+        <img class="t-avatar" src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=100&q=80" alt="Amanda L.">
+        <div>
+          <div class="t-name">Amanda L.</div>
+          <div class="t-label">Patient since 2022</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STEPS -->
+<section id="steps">
+  <div class="section-header">
+    <div class="section-tag" style="background:rgba(255,255,255,0.15); color:rgba(255,255,255,0.9);">How It Works</div>
+    <h2 class="section-title">Simple Steps To Your Best Smile</h2>
+  </div>
+  <div class="steps-grid">
+    <div class="step-item">
+      <div class="step-icon-wrap">
+        <div class="step-num"><span class="step-icon">📅</span></div>
+        <div class="step-num-label">1</div>
+      </div>
+      <div class="step-title">Book Online</div>
+      <div class="step-desc">Choose a time that works for you using our easy online booking system.</div>
+    </div>
+    <div class="step-arrow">→</div>
+    <div class="step-item">
+      <div class="step-icon-wrap">
+        <div class="step-num"><span class="step-icon">🪑</span></div>
+        <div class="step-num-label">2</div>
+      </div>
+      <div class="step-title">Visit Our Office</div>
+      <div class="step-desc">Relax while we take care of you in our modern, comfortable clinic.</div>
+    </div>
+    <div class="step-arrow">→</div>
+    <div class="step-item">
+      <div class="step-icon-wrap">
+        <div class="step-num"><span class="step-icon">😄</span></div>
+        <div class="step-num-label">3</div>
+      </div>
+      <div class="step-title">Love Your Smile</div>
+      <div class="step-desc">Leave with a healthier, more confident smile you'll be proud to show off!</div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section id="booking">
+  <div class="booking-inner">
+    <div class="booking-left">
+      <div class="section-tag" style="text-align:left; display:inline-block;">Book Today</div>
+      <h2>Ready To Smile <em>Brighter?</em></h2>
+      <p>Book your appointment today and experience the BrightSmile difference. Same-week appointments often available.</p>
+      <div class="booking-contact">
+        <div class="b-contact-item">
+          <div class="b-contact-icon">📞</div>
+          <div class="b-contact-text">(615) 555-0198</div>
+        </div>
+        <div class="b-contact-item">
+          <div class="b-contact-icon">📍</div>
+          <div class="b-contact-text">123 Smile Way, Nashville, TN 37203</div>
+        </div>
+        <div class="b-contact-item">
+          <div class="b-contact-icon">🕐</div>
+          <div class="b-contact-text">Mon–Fri 8am–7pm · Sat 9am–5pm</div>
+        </div>
+      </div>
+    </div>
+    <form class="booking-form" onsubmit="handleBook(event)">
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Full Name</label>
+          <input class="form-input" type="text" placeholder="Jane Smith" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Phone</label>
+          <input class="form-input" type="tel" placeholder="(615) 555-0000">
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Email</label>
+        <input class="form-input" type="email" placeholder="jane@example.com" required>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Preferred Date</label>
+          <input class="form-input" type="date">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Type of Service</label>
+          <select class="form-select">
+            <option value="" disabled selected>Select service</option>
+            <option>Teeth Cleaning</option>
+            <option>Cosmetic Dentistry</option>
+            <option>Dental Implants</option>
+            <option>Orthodontics</option>
+            <option>Emergency Care</option>
+            <option>Other</option>
+          </select>
+        </div>
+      </div>
+      <button type="submit" class="form-submit">📅 Book Appointment Now</button>
+      <div class="form-secure">🔒 Your information is safe and secure.</div>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">
+    <div class="footer-brand-icon">🦷</div>
+    <div class="footer-brand-name">BrightSmile Dental</div>
+  </div>
+  <div class="footer-copy">© 2026 BrightSmile Dental · All rights reserved</div>
+  <div class="footer-links">
+    <a href="#">Privacy Policy</a>
+    <a href="#">Terms of Service</a>
+    <a href="#booking">Contact Us</a>
+  </div>
+</footer>
+
+<script>
+  // Scroll animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.service-card, .why-card, .t-card').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(24px)';
+    el.style.transition = 'opacity 0.55s ease, transform 0.55s ease, box-shadow 0.3s';
+    observer.observe(el);
+  });
+
+  // Form submit
+  function handleBook(e) {
+    e.preventDefault();
+    const btn = e.target.querySelector('.form-submit');
+    btn.textContent = '✅ Appointment Requested!';
+    btn.style.background = '#10b981';
+    setTimeout(() => {
+      btn.textContent = '📅 Book Appointment Now';
+      btn.style.background = '';
+      e.target.reset();
+    }, 3500);
+  }
+</script>
+</body>
+</html>
